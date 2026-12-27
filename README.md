@@ -102,14 +102,13 @@ Affiche un message lorsque l'utilisateur accède à une URL inexistante.
 | /events/:id | Détails d'un événement |
 | /about | Présentation de l'application |
 | ** | Page introuvable |
-
 ## 7. Captures d'écran
+
 ### Liste des événements
 
-![Events](scr/events.png)
+![Events](https://raw.githubusercontent.com/safabaalouch/eventhub-angular21-baalouch-safa/main/src/events.png)
 
 ### Détails d'un événement
 
-![Details](scr/details.png)
-
+![Details](https://raw.githubusercontent.com/safabaalouch/eventhub-angular21-baalouch-safa/main/src/details.png)
 
