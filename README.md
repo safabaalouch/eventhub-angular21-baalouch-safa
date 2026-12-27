@@ -106,9 +106,10 @@ Affiche un message lorsque l'utilisateur accède à une URL inexistante.
 ## 7. Captures d'écran
 
 ### Liste des événements
-![Events](screenshots/events.png)
+![Liste des événements](./screenshots/events.png)
 
 ### Détails d'un événement
-![Details](screenshots/details.png)
+
+![Détails d'un événement](./screenshots/details.png)
 
 
