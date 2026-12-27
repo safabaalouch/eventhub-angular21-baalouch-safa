@@ -1,59 +1,114 @@
-# EventhubBaalouchSafa
+# EventHub – Catalogue d'événements
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
+## 1. Description du projet
 
-## Development server
+EventHub est une application web développée avec Angular 21. Elle permet aux étudiants de consulter les événements organisés par une association étudiante : ateliers, conférences et compétitions sportives.
 
-To start a local development server, run:
+L'application permet de :
+- Consulter la liste des événements.
+- Filtrer les événements par catégorie.
+- Consulter les détails d'un événement.
+- Ajouter et retirer des événements des favoris.
+- Consulter le nombre total de favoris.
+
+Le projet est réalisé exclusivement côté client. Les données sont définies dans le code TypeScript. Aucune API ni base de données n'est utilisée.
+
+## 2. Technologies et versions utilisées
+## Technologies et versions utilisées
+
+- Angular : 21.2.28
+- Angular CLI : 21.2.34
+- Angular Build : 21.2.34
+- Node.js : 22.23.5
+- npm : 11.21.3
+- TypeScript : 5.9.3
+- RxJS : 7.8.2
+- HTML5
+- CSS3
+
+## 3. Installation du projet
+
+Cloner le dépôt :
+
+```bash
+git clone URL_DU_DEPOT
+```
+
+Accéder au projet :
+
+```bash
+cd eventhub-safa
+```
+
+Installer les dépendances :
+
+```bash
+npm install
+```
+
+Lancer l'application :
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Ouvrir le navigateur :
 
-## Code scaffolding
+http://localhost:4200
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 4. Structure des composants
 
-```bash
-ng generate component component-name
-```
+### Header
+Affiche le titre EventHub et le menu de navigation entre les pages.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### EventList
+Affiche la liste des événements. Il gère les Signals, le filtre par catégorie et les favoris.
 
-```bash
-ng generate --help
-```
+### EventCard
+Affiche les informations d'un événement. Il reçoit les données avec input() et transmet les actions de favoris avec output().
 
-## Building
+### EventDetails
+Affiche les informations détaillées d'un événement à partir de son identifiant.
 
-To build the project run:
+### About
+Présente l'application. Ce composant est chargé avec Lazy Loading.
 
-```bash
-ng build
-```
+### NotFound
+Affiche un message lorsque l'utilisateur accède à une URL inexistante.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 5. Fonctionnalités réalisées
 
-## Running unit tests
+- Affichage de six événements.
+- Trois catégories : Atelier, Conférence et Sport.
+- Deux événements gratuits.
+- Filtrage par catégorie.
+- Gestion des favoris.
+- Compteur automatique des favoris.
+- Affichage conditionnel avec @if et @else.
+- Affichage de la liste avec @for et @empty.
+- Utilisation des Angular Signals.
+- Communication parent/enfant avec input() et output().
+- Navigation avec Angular Router.
+- Affichage des détails par identifiant.
+- Gestion des routes inconnues.
+- Lazy Loading de la page About.
+- Interface responsive pour ordinateur et téléphone.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 6. Routes
 
-```bash
-ng test
-```
+| URL | Description |
+|---|---|
+| /events | Catalogue des événements |
+| /events/:id | Détails d'un événement |
+| /about | Présentation de l'application |
+| ** | Page introuvable |
 
-## Running end-to-end tests
+## 7. Captures d'écran
 
-For end-to-end (e2e) testing, run:
+### Liste des événements
+![Events](screenshots/events.png)
 
-```bash
-ng e2e
-```
+### Détails d'un événement
+![Details](screenshots/details.png)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
