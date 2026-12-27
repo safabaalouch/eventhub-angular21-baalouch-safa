@@ -1,0 +1,47 @@
+header {
+  background-color: #172554;
+  color: white;
+  padding: 20px 8%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 {
+  font-size: 26px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+nav a:hover {
+  background-color: #3b82f6;
+}
+
+nav a.active {
+  background-color: #2563eb;
+}
+
+
+@media (max-width: 600px) {
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+}

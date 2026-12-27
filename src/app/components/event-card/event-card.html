@@ -1,0 +1,52 @@
+<div class="card">
+
+  <img
+    [src]="event().imageUrl"
+    [alt]="event().title">
+
+  <h2>{{ event().title }}</h2>
+
+  <p>
+    Catégorie : {{ event().category | uppercase }}
+  </p>
+
+  <p>
+    Date : {{ event().date | date:'dd/MM/yyyy' }}
+  </p>
+
+  <p>
+    Lieu : {{ event().place }}
+  </p>
+
+  <p>
+    Prix :
+
+    @if (event().price === 0) {
+      Gratuit
+    } @else {
+      {{ event().price | currency:'TND':'symbol' }}
+    }
+
+  </p>
+
+  <!-- bouton favori -->
+  @if (isFavorite()) {
+
+    <button (click)="toggleFavorite()">
+      ❤️ Retirer des favoris
+    </button>
+
+  } @else {
+
+    <button (click)="toggleFavorite()">
+      🤍 Ajouter aux favoris
+    </button>
+
+  }
+
+  <!-- lien détails -->
+  <a [routerLink]="['/events', event().id]">
+    Voir les détails
+  </a>
+
+</div>

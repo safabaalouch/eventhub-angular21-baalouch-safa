@@ -1,0 +1,46 @@
+h1 {
+  text-align: center;
+  margin: 30px 0;
+  color: #172554;
+}
+
+h3 {
+  text-align: center;
+  margin: 15px;
+}
+
+select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  margin: 20px;
+}
+
+.events-container {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+
+  padding: 30px 8%;
+}
+
+/* tablette */
+@media (max-width: 900px) {
+
+  .events-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* téléphone */
+@media (max-width: 600px) {
+
+  .events-container {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+
+}

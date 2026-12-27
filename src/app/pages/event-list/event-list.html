@@ -1,0 +1,36 @@
+<h1>Catalogue des événements</h1>
+
+<h3>Nombre de favoris : {{ favoriteCount() }}</h3>
+
+<!-- filtre -->
+<label>Filtrer par catégorie :</label>
+
+<select
+  [value]="selectedCategory()"
+  (change)="changeCategory($any($event.target).value)">
+
+  <option value="Tous">Tous</option>
+  <option value="Atelier">Atelier</option>
+  <option value="Conférence">Conférence</option>
+  <option value="Sport">Sport</option>
+
+</select>
+
+<!-- liste des événements -->
+<div class="events-container">
+
+  @for (event of filteredEvents(); track event.id) {
+
+    <app-event-card
+      [event]="event"
+      [isFavorite]="favorites().includes(event.id)"
+      (favoriteToggled)="toggleFavorite($event)">
+    </app-event-card>
+
+  } @empty {
+
+    <p>Aucun événement disponible</p>
+
+  }
+
+</div>

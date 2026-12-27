@@ -1,0 +1,76 @@
+
+<div class="details-page">
+
+  @if (event(); as e) {
+
+    <a routerLink="/events" class="back-link">
+      ← Retour aux événements
+    </a>
+
+    <div class="details-container">
+
+      <div class="event-image">
+        <img [src]="e.imageUrl" [alt]="e.title">
+
+        <span class="category-badge">
+          {{ e.category }}
+        </span>
+      </div>
+
+      <div class="event-content">
+
+        <h1>{{ e.title }}</h1>
+
+        <p class="subtitle">
+          Découvrez tous les détails de cet événement.
+        </p>
+
+        <div class="info-grid">
+
+          <div class="info-box">
+            <span>📅</span>
+            <p>Date</p>
+            <strong>{{ e.date | date:'dd/MM/yyyy' }}</strong>
+          </div>
+
+          <div class="info-box">
+            <span>📍</span>
+            <p>Lieu</p>
+            <strong>{{ e.place }}</strong>
+          </div>
+
+          <div class="info-box">
+            <span>💰</span>
+            <p>Prix</p>
+
+            @if (e.price === 0) {
+              <strong class="free">Gratuit</strong>
+            } @else {
+              <strong>{{ e.price | currency:'TND':'symbol' }}</strong>
+            }
+          </div>
+
+        </div>
+
+        <div class="description-section">
+          <h2>À propos de cet événement</h2>
+          <p>{{ e.description }}</p>
+        </div>
+
+        <div class="bottom-action">
+          <a routerLink="/events">← Voir tous les événements</a>
+        </div>
+
+      </div>
+    </div>
+
+  } @else {
+
+    <div class="not-found">
+      <h2>Événement introuvable !</h2>
+      <a routerLink="/events">Retour aux événements</a>
+    </div>
+
+  }
+
+</div>
