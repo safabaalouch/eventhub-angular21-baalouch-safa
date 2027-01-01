@@ -1,0 +1,67 @@
+
+
+
+<form [formGroup]="eventForm" (ngSubmit)="addEvent()">
+<h2>Ajouter un événement</h2>
+  <!-- Titre -->
+  <label>Titre :</label>
+  <input type="text" formControlName="title">
+
+  @if (eventForm.controls.title.invalid && eventForm.controls.title.touched) {
+    <p class="error">Le titre est obligatoire (5 à 50 caractères).</p>
+  }
+
+  <!-- Catégorie -->
+  <label>Catégorie :</label>
+  <select formControlName="category">
+    <option value="">Choisir une catégorie</option>
+    <option value="Atelier">Atelier</option>
+    <option value="Conférence">Conférence</option>
+    <option value="Sport">Sport</option>
+  </select>
+
+  @if (eventForm.controls.category.invalid && eventForm.controls.category.touched) {
+    <p class="error">La catégorie est obligatoire.</p>
+  }
+
+  <!-- Date -->
+  <label>Date :</label>
+  <input type="date" formControlName="date">
+
+  @if (eventForm.controls.date.invalid && eventForm.controls.date.touched) {
+    <p class="error">La date est obligatoire.</p>
+  }
+
+  <!-- Lieu -->
+  <label>Lieu :</label>
+  <input type="text" formControlName="place">
+
+  @if (eventForm.controls.place.invalid && eventForm.controls.place.touched) {
+    <p class="error">Le lieu doit contenir au moins 3 caractères.</p>
+  }
+
+  <!-- Prix -->
+  <label>Prix :</label>
+  <input type="number" formControlName="price">
+
+  @if (eventForm.controls.price.invalid && eventForm.controls.price.touched) {
+    <p class="error">Le prix doit être supérieur ou égal à 0.</p>
+  }
+
+  <!-- Image -->
+  <label>Image URL :</label>
+  <input type="text" formControlName="imageUrl">
+
+  <!-- Description -->
+  <label>Description :</label>
+  <textarea formControlName="description"></textarea>
+
+  @if (eventForm.controls.description.invalid && eventForm.controls.description.touched) {
+    <p class="error">La description est obligatoire (20 caractères minimum).</p>
+  }
+
+  <button type="submit" [disabled]="eventForm.invalid">
+    Ajouter
+  </button>
+
+</form>

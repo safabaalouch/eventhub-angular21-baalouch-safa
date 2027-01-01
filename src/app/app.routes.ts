@@ -2,7 +2,9 @@
 import { Routes } from '@angular/router';
 import { EventDetails } from './pages/event-details/event-details';
 import { EventList } from './pages/event-list/event-list';
+import { EventForm } from './pages/event-form/event-form';
 import { NotFound } from './pages/not-found/not-found';
+
 export const routes: Routes = [
   {
     path: '',
@@ -12,6 +14,10 @@ export const routes: Routes = [
   {
     path: 'events',
     component: EventList
+  },
+  {
+    path: 'events/add',
+    component: EventForm
   },
   {
     path: 'events/:id',
