@@ -43,6 +43,9 @@
     </button>
 
   }
+  <button type="button" (click)="deleteEvent()">
+  Supprimer
+</button>
 
   <!-- lien détails -->
   <a [routerLink]="['/events', event().id]">

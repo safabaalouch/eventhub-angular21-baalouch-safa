@@ -1,8 +1,10 @@
 <h1>Catalogue des événements</h1>
 
 <h3>Nombre de favoris : {{ favoriteCount() }}</h3>
+  <h3>Total événements : {{ eventCount() }}</h3>
+  
+  <h3>Événements gratuits : {{ freeEventCount() }}</h3>
 
-<!-- filtre -->
 <label>Filtrer par catégorie :</label>
 
 <select
@@ -16,7 +18,7 @@
 
 </select>
 
-<!-- liste des événements -->
+
 <div class="events-container">
 
   @for (event of filteredEvents(); track event.id) {
@@ -24,8 +26,9 @@
     <app-event-card
       [event]="event"
       [isFavorite]="favorites().includes(event.id)"
-      (favoriteToggled)="toggleFavorite($event)">
-    </app-event-card>
+      (favoriteToggled)="toggleFavorite($event)"
+        (deleteRequested)="deleteEvent($event)"></app-event-card>
+
 
   } @empty {
 

@@ -26,5 +26,11 @@ export class EventCard {
   toggleFavorite() {
     this.favoriteToggled.emit(this.event().id);
   }
+  // Envoyer l'ID de l'événement à supprimer
+deleteRequested = output<number>();
+
+deleteEvent() {
+  this.deleteRequested.emit(this.event().id);
+}
 
 }
